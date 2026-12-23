@@ -1,15 +1,12 @@
--- @description REAPER Notator 5.0: Native Musical Notation & Engraving Suite
+-- @description REAPER Notator 5.01: Native Musical Notation & Engraving Suite
 -- @author A-intheCode
--- @version 5.0
+-- @version 5.01
 -- @changelog
---   + v5.0:
---     - Print Designer & Pure-Lua Vector PDF 1.4 Publishing (Ctrl+P): Complete 4-zone WYSIWYG orchestral score & part publisher (.rn editions, OS fonts, 36 vector score symbols, classical ornaments, multi-measure rests, combined parts, batch PDF export & default-open Annotations panel) + Guitar & Bass TAB / Fretboard Engraving (auto-detection, 1-click TAB toggles & Staff-Handle Inspector).
---     - GPU-Cached Stereo Audio Waveforms & Studio Track Bouncing: Hardware GPU texture tile-cached audio tracks (View Wave, Auto Stereo L/R & Mono, 3px default, fades, clipping, spectral peaks & cross-platform fallback) + 1-click Bounce Selected / All Tracks with persistent Include Track FX, Pre-Fader, Include Master FX & Add to Project controls.
---     - Piano Roll Alt + Drag Direct Velocity Scaling: Hold Alt and drag any note to scale velocity directly with an in-note horizontal bar, live delta readout & synchronized temporary 3-stop velocity coloring across Piano Roll, Velocity Lane & Score Canvas.
---     - Smart Undo Coalescing, Select to End Preservation & Atomic Delete: Rapid pitch/grid/duration nudges coalesce into 1 Undo step, Select to End multi-selections (including playback halos) survive Ctrl+Z, and deleting mixed selections executes in 1 atomic Undo block.
---     - Workflow Polish & Refreshed v5.0 Illustrated User Manual: Added Shift+K shortcut for Key & Time Signatures, taller default Track Delay Modal, and a fully refreshed 47-figure PDF User Manual.
+--   + v5.01:
+--     - Signal-Green Update Notification Button (TopBar & Update Modal): Restored high-visibility emerald Signal Green styling (contrast-safe in Dark & Light UI) for available REAPER-Notator updates so new releases stand out immediately next to toolbar toggles.
+--     - Faster, Race-Free Background Update Detection: Startup & manual update polling now verifies complete index.xml (</index>) and HTML (</html>) downloads, activating the green TopBar update badge immediately (~0.35s) without waiting up to 8s for reaper.fm — with strictly 0% idle background CPU overhead (no periodic re-checks).
 -- @about
---   # REAPER Notator 5.0 (Exclusive Edition)
+--   # REAPER Notator 5.01 (Exclusive Edition)
 --   Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER.
 --   Requires REAPER v7.0+ (Lua 5.4), ReaImGui v0.10+ (Dear ImGui for REAPER by cfillion) and Reaticulate.
 --   Note: Master Acoustic Studio VST3 ('Notator Acoustic Master') is supported on Windows (x64) and macOS (Universal2) only — Linux not supported.
@@ -56,9 +53,9 @@
 
 local _ver_chk = rawget(_G, "__NOTATOR_FORCE_LUA_VERSION") or _VERSION
 if _ver_chk ~= "Lua 5.4" then
-    local _m = "REAPER Notator 5.0 requires REAPER v7.0 or newer (Lua 5.4).\nDetected Lua runtime: " .. tostring(_ver_chk)
+    local _m = "REAPER Notator 5.01 requires REAPER v7.0 or newer (Lua 5.4).\nDetected Lua runtime: " .. tostring(_ver_chk)
     if reaper and reaper.MB and not rawget(_G, "__NOTATOR_HEADLESS_PRELOAD_ONLY") then
-        reaper.MB(_m, "REAPER Notator 5.0 - Unsupported REAPER Version", 0)
+        reaper.MB(_m, "REAPER Notator 5.01 - Unsupported REAPER Version", 0)
         return
     end
     error(_m, 0)
@@ -82,7 +79,7 @@ end
 
 local function _abort(_msg)
     if reaper and reaper.MB and not rawget(_G, "__NOTATOR_HEADLESS_PRELOAD_ONLY") then
-        reaper.MB(_msg, "REAPER Notator 5.0 - Integrity Error", 0)
+        reaper.MB(_msg, "REAPER Notator 5.01 - Integrity Error", 0)
         return nil
     end
     error(_msg, 0)
@@ -91,21 +88,21 @@ end
 local _fp = rawget(_G, "__NOTATOR_BOOT_OVERRIDE_BIN") or (_0x2b .. "notator_3_core.bin")
 local _fh = io.open(_fp, "rb")
 if not _fh then
-    return _abort("REAPER Notator 5.0 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.")
+    return _abort("REAPER Notator 5.01 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.")
 end
 local _raw = _fh:read("*a")
 _fh:close()
 if not _raw or #_raw < 80 or _raw:sub(1, 4) ~= "RN30" then
-    return _abort("Corrupted or invalid REAPER Notator 5.0 core binary.")
+    return _abort("Corrupted or invalid REAPER Notator 5.01 core binary.")
 end
 
 local _u, _p, _sb_fn = string.unpack, string.pack, string.byte
 local _, _cv, _cf, _sa, _sb, _s2o, _s2e, _m2a, _m2b, _vo, _vma, _vmb = _u("<c4I4I4I8I8I4I4I8I8I4I8I8", _raw, 1)
 if _cv ~= 400 or _s2e < 8 or (_s2e & 7) ~= 0 or _s2o > _s2e or (72 + _s2e) >= #_raw or ((#_raw - 72 - _s2e) & 7) ~= 0 then
-    return _abort("Corrupted or incompatible REAPER Notator 5.0 core binary (v" .. tostring(_cv) .. ").")
+    return _abort("Corrupted or incompatible REAPER Notator 5.01 core binary (v" .. tostring(_cv) .. ").")
 end
 
-local _k1, _k2 = (function(_h) local _z=(_h~_h); return ((function()local _w1t={115,107,251,174,108,133,37,66,13,202,7,206,147,97,16,35,62,102,77,213,95,242,228,98,236,109,7,172,108,23,80,156};local _w1b={};for _i=1,32 do _w1b[_i]=string.char(_w1t[_i]~((220+(_i-1)*161)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w1b));return ((((_a<<46)|(_a>>18))~_b)+_c)~((_d<<35)|(_d>>29))end)())~_z, ((function()local _w2t={6,60,157,190,53,245,101,16,199,105,113,123,150,30,22,67,69,40,58,15,14,5,240,115,98,14,219,252,116,9,12,172};local _w2b={};for _i=1,32 do _w2b[_i]=string.char(_w2t[_i]~((222+(_i-1)*217)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w2b));return ((((_a<<35)|(_a>>29))~_b)+_c)~((_d<<29)|(_d>>35))end)())~_z end)(_sa ~ _sb)
+local _k1, _k2 = (function(_h) local _z=(_h~_h); return ((function()local _w1t={163,235,200,91,197,10,248,209,194,80,215,151,95,163,193,20,103,218,167,7,142,85,170,221,62,254,104,6,238,70,96,66};local _w1b={};for _i=1,32 do _w1b[_i]=string.char(_w1t[_i]~((201+(_i-1)*59)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w1b));return ((((_a<<54)|(_a>>10))~_b)+_c)~((_d<<20)|(_d>>44))end)())~_z, ((function()local _w2t={253,148,168,154,230,199,121,8,244,31,227,68,252,250,80,60,131,158,4,198,63,173,143,220,117,171,123,141,206,211,121,150};local _w2b={};for _i=1,32 do _w2b[_i]=string.char(_w2t[_i]~((93+(_i-1)*81)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w2b));return ((((_a<<19)|(_a>>45))~_b)+_c)~((_d<<19)|(_d>>45))end)())~_z end)(_sa ~ _sb)
 local _mb = _raw:sub(1, 36) .. _raw:sub(73, 72 + _s2e)
 local _v0, _v1, _v2, _v3 = _k1 ~ 0x736F6D6570736575, _k2 ~ 0x646F72616E646F6D, _k1 ~ 0x6C7967656E657261, _k2 ~ 0x7465646279746573
 local _ml, _mp = #_mb, 1
@@ -158,7 +155,7 @@ end
 local _cmb = _v0 ~ _v1 ~ _v2 ~ _v3
 _mb = nil
 if _cma ~= _m2a or _cmb ~= _m2b then
-    return _abort("Integrity verification failed for REAPER Notator 5.0 core binary.\nPlease synchronize or reinstall via ReaPack.")
+    return _abort("Integrity verification failed for REAPER Notator 5.01 core binary.\nPlease synchronize or reinstall via ReaPack.")
 end
 
 local _s1, _s2 = _k1 ~ _sa ~ 0x6A09E667F3BCC908, _k2 ~ _sb ~ 0xBB67AE8584CAA73B

@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="REAPER-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 5.0: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 5.01: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[REAPER Notator 5.0 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[REAPER Notator 5.01 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/ReaperNotator</link>
       </metadata>
-      <version name="5.0" author="A-intheCode" time="2026-12-23T22:54:40Z">
+      <version name="5.01" author="A-intheCode" time="2026-12-23T23:09:32Z">
         <changelog><![CDATA[
-+ v5.0:
-  - Print Designer & Pure-Lua Vector PDF 1.4 Publishing (Ctrl+P): Complete 4-zone WYSIWYG orchestral score & part publisher (.rn editions, OS fonts, 36 vector score symbols, classical ornaments, multi-measure rests, combined parts, batch PDF export & default-open Annotations panel) + Guitar & Bass TAB / Fretboard Engraving (auto-detection, 1-click TAB toggles & Staff-Handle Inspector).
-  - GPU-Cached Stereo Audio Waveforms & Studio Track Bouncing: Hardware GPU texture tile-cached audio tracks (View Wave, Auto Stereo L/R & Mono, 3px default, fades, clipping, spectral peaks & cross-platform fallback) + 1-click Bounce Selected / All Tracks with persistent Include Track FX, Pre-Fader, Include Master FX & Add to Project controls.
-  - Piano Roll Alt + Drag Direct Velocity Scaling: Hold Alt and drag any note to scale velocity directly with an in-note horizontal bar, live delta readout & synchronized temporary 3-stop velocity coloring across Piano Roll, Velocity Lane & Score Canvas.
-  - Smart Undo Coalescing, Select to End Preservation & Atomic Delete: Rapid pitch/grid/duration nudges coalesce into 1 Undo step, Select to End multi-selections (including playback halos) survive Ctrl+Z, and deleting mixed selections executes in 1 atomic Undo block.
-  - Workflow Polish & Refreshed v5.0 Illustrated User Manual: Added Shift+K shortcut for Key & Time Signatures, taller default Track Delay Modal, and a fully refreshed 47-figure PDF User Manual.
++ v5.01:
+  - Signal-Green Update Notification Button (TopBar & Update Modal): Restored high-visibility emerald Signal Green styling (contrast-safe in Dark & Light UI) for available REAPER-Notator updates so new releases stand out immediately next to toolbar toggles.
+  - Faster, Race-Free Background Update Detection: Startup & manual update polling now verifies complete index.xml (</index>) and HTML (</html>) downloads, activating the green TopBar update badge immediately (~0.35s) without waiting up to 8s for reaper.fm — with strictly 0% idle background CPU overhead (no periodic re-checks).
         ]]></changelog>
         <source main="main">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/reaper_native_notator.lua</source>
         <source file="notator_3_core.bin">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/notator_3_core.bin</source>
