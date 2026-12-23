@@ -1,22 +1,28 @@
-# REAPER Notator 4.1.2 (Exclusive Release)
+# REAPER Notator 5.0 (Exclusive Release)
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-red.svg)](LICENSE)
-[![Version: 4.1.2](https://img.shields.io/badge/Version-4.1.2-gold.svg)](#)
+[![Version: 5.0](https://img.shields.io/badge/Version-5.0-gold.svg)](#)
 [![REAPER](https://img.shields.io/badge/REAPER-v7.0+-orange.svg)](https://www.reaper.fm/)
 [![ReaImGui](https://img.shields.io/badge/ReaImGui-v0.10%2B%20Required-brightgreen.svg)](https://github.com/cfillion/reaimgui)
 [![Reaticulate](https://img.shields.io/badge/Reaticulate-Required-blueviolet.svg)](https://reaticulate.com/)
 
-> **REAPER Notator 4.1.2** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
+> **REAPER Notator 5.0** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
 
 > [!NOTE]
 > **Platform Compatibility — Master Acoustic Studio (`Notator Acoustic Master` VST3):**
-> - **REAPER Notator 4.1.2 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
+> - **REAPER Notator 5.0 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
 > - The built-in **Master Acoustic Studio (`Notator Acoustic Master` 64-bit VST3)** works **exclusively on Windows (x64) and macOS Universal2 (Intel & Apple Silicon)**. **Linux is not supported** (on Linux, the Mastering button in the Tools drawer is greyed out with the tooltip `"Linux not supported"`).
 
 ---
 
-## What's New in v4.1.2
+## What's New in v5.0
 
+- **Print Designer & Vector PDF 1.4 Publishing, Guitar TAB Engraving, GPU Audio Waveforms, Studio Track Bouncing, Piano Roll `Alt + Drag` Velocity & Smart Undo (v5.0 — Major Release):**
+  - **Print Designer & Pure-Lua Vector PDF 1.4 Publishing (`Ctrl+P`):** Full 4-zone WYSIWYG orchestral score & part publisher with `.rn` editions, OS font embedding, 36 vector orchestral symbols, classical ornaments & Askenfelt string bowing, multi-measure rests, combined parts, batch PDF export, default-open **Annotations** panel, and **Guitar & Bass TAB / Fretboard Engraving** (auto-detection, 1-click `TAB` toggles & Staff-Handle Inspector).
+  - **GPU-Cached Stereo Audio Waveforms & Studio Track Bouncing:** Hardware GPU texture tile-cached audio tracks (`👁 View Wave`, Auto Stereo L/R & Mono, 3 px default, fade-in/out curves, clipping, spectral peaks & cross-platform software fallback) + 1-click **Bounce Selected / All Tracks** with persistent `Include Track FX`, `Pre-Fader`, `Include Master FX` & `Add to Project` checkboxes.
+  - **Piano Roll `Alt + Drag` Direct Velocity Scaling & Temporary Velocity Coloring:** Hold `Alt` and drag any note to scale velocity directly with an in-note horizontal bar, live delta readout & synchronized 3-stop velocity coloring across Piano Roll, Velocity Lane & Score Canvas.
+  - **Smart Undo Coalescing, `Select to End` Preservation & Atomic Delete:** Rapid pitch/grid/duration nudges coalesce into 1 Undo step, `Select to End` selections (including playback halos) survive `Ctrl+Z`, and deleting mixed selections executes in 1 atomic Undo block.
+  - **Workflow Polish & Refreshed v5.0 Illustrated User Manual (47 High-Res Figures):** Added `Shift+K` shortcut for Key & Time Signatures, taller default Track Delay Modal, and a fully refreshed 47-figure PDF User Manual.
 - **Major Performance Improvement (Synthesizer V Pro Bridge v21, Negative Delay JSFX v2.0 & Zero-Scan Playback), Instrument Name-Match Playable Ranges & Live Performance Profiler HUD (v4.1.2):**
   - **Major Performance Improvement:** Zero-Scan pure playback across Score Canvas, Piano Roll, Lyrics & Synthesizer V Pro Bridge (v21 playback pause guard), compact-queue `Notator_Articulation_Delay.jsfx` v2.0 & O(log K) playback timeline eliminating articulation-switch micro-stutters.
   - **Track-Name Match Instrument Playable Ranges:** Automatic instrument detection by REAPER track name (62 built-in orchestral, choir & guitar instruments + Custom Instruments in `data/instrument_ranges.json`) with optional Difficult (Yellow) & Unplayable (Red) warnings across Score Canvas & Piano Roll.
@@ -70,14 +76,14 @@
    ```text
    https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/index.xml
    ```
-4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `REAPER Notator 4.1.2`, right-click → **Install**, and click **Apply**.
+4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `REAPER Notator 5.0`, right-click → **Install**, and click **Apply**.
 5. Run `Script: reaper_native_notator.lua` from the REAPER Actions list (`?`).
 
 ---
 
 ## Documentation
 
-- 📖 **[Official User Manual & Function Reference (v4.1.2 PDF)](docs/reaper_notator_user_manual.pdf)**
+- 📖 **[Official User Manual & Function Reference (v5.0 PDF)](docs/reaper_notator_user_manual.pdf)**
 
 ---
 
@@ -85,11 +91,11 @@
 
 **Copyright © 2026 A-intheCode. All Rights Reserved.**
 
-This repository distributes the compiled/encrypted binary release of **REAPER Notator 4.1.2**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
+This repository distributes the compiled/encrypted binary release of **REAPER Notator 5.0**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
 
 > [!CAUTION]
 > **Strict Legal Notice (EN):**  
-> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **REAPER Notator 4.1.2** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
+> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **REAPER Notator 5.0** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
 >
 > **Strikter Rechtlicher Hinweis (DE):**  
-> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **REAPER Notator 4.1.2** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
+> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **REAPER Notator 5.0** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.

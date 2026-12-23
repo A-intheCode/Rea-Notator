@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="REAPER-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 4.1.2: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="REAPER Notator 5.0: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[REAPER Notator 4.1.2 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[REAPER Notator 5.0 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/ReaperNotator</link>
       </metadata>
-      <version name="4.1.2" author="A-intheCode" time="2026-12-09T01:16:17Z">
+      <version name="5.0" author="A-intheCode" time="2026-12-23T22:54:40Z">
         <changelog><![CDATA[
-+ v4.1.2:
-  - Major performance improvement across Synthesizer V Pro Bridge (v21), Zero-Scan playback, Negative Delay JSFX (compact queue — eliminates articulation-switch micro-stutters) & cached Choir lyrics.
-  - Added Track-Name Match Instrument Playable Ranges (Score & Piano Roll Yellow/Red out-of-range warnings, 62 built-in instruments + Custom Instruments in data/instrument_ranges.json).
-  - Added opt-in Live Performance Profiler HUD (Settings -> Performance: always-on-top live FPS & Notator Lua vs. REAPER/VSTi ms breakdown, 0% overhead when off).
-  - IMPORTANT after updating: (1) Restart REAPER so all tracks load the updated Negative Delay JSFX. (2) Click 'Update SynthV v2 Bridge Scripts' in the Lyrics panel and run 'Scripts -> Rescan' inside Synthesizer V Studio Pro 2.
++ v5.0:
+  - Print Designer & Pure-Lua Vector PDF 1.4 Publishing (Ctrl+P): Complete 4-zone WYSIWYG orchestral score & part publisher (.rn editions, OS fonts, 36 vector score symbols, classical ornaments, multi-measure rests, combined parts, batch PDF export & default-open Annotations panel) + Guitar & Bass TAB / Fretboard Engraving (auto-detection, 1-click TAB toggles & Staff-Handle Inspector).
+  - GPU-Cached Stereo Audio Waveforms & Studio Track Bouncing: Hardware GPU texture tile-cached audio tracks (View Wave, Auto Stereo L/R & Mono, 3px default, fades, clipping, spectral peaks & cross-platform fallback) + 1-click Bounce Selected / All Tracks with persistent Include Track FX, Pre-Fader, Include Master FX & Add to Project controls.
+  - Piano Roll Alt + Drag Direct Velocity Scaling: Hold Alt and drag any note to scale velocity directly with an in-note horizontal bar, live delta readout & synchronized temporary 3-stop velocity coloring across Piano Roll, Velocity Lane & Score Canvas.
+  - Smart Undo Coalescing, Select to End Preservation & Atomic Delete: Rapid pitch/grid/duration nudges coalesce into 1 Undo step, Select to End multi-selections (including playback halos) survive Ctrl+Z, and deleting mixed selections executes in 1 atomic Undo block.
+  - Workflow Polish & Refreshed v5.0 Illustrated User Manual: Added Shift+K shortcut for Key & Time Signatures, taller default Track Delay Modal, and a fully refreshed 47-figure PDF User Manual.
         ]]></changelog>
         <source main="main">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/reaper_native_notator.lua</source>
         <source file="notator_3_core.bin">https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/notator_3_core.bin</source>
