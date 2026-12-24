@@ -1,8 +1,8 @@
-desc:REAPER Notator - Synthesizer V MIDI Playback Mute
+desc:Rea-Notator - Synthesizer V MIDI Playback Mute
 // VERSION: 1.00
 // Blocks REAPER track MIDI Note-On / Note-Off events from triggering Synthesizer V's
 // live MIDI preview synth while SynthV plays its own internal vocal timeline, keeping
-// all score MIDI notes 100% visible, unmuted, and lyric-bindable in REAPER-Notator.
+// all score MIDI notes 100% visible, unmuted, and lyric-bindable in Rea-Notator.
 
 in_pin:none
 out_pin:none

@@ -1,15 +1,15 @@
 ================================================================================
-REAPER-Notator — Optional Reaticulate Userbanks (Manual Opt-In)
+Rea-Notator — Optional Reaticulate Userbanks (Manual Opt-In)
 ================================================================================
 
 This folder contains optional, standalone Reaticulate articulation banks
 (`.reabank`) shared as ready-to-use reference templates.
 
-NOTE: These files are NOT automatically loaded or linked into REAPER-Notator
+NOTE: These files are NOT automatically loaded or linked into Rea-Notator
 or Reaticulate. You stay in full control of which banks you add to your setup.
 
 --------------------------------------------------------------------------------
-How to Use a Bank in Reaticulate & REAPER-Notator
+How to Use a Bank in Reaticulate & Rea-Notator
 --------------------------------------------------------------------------------
 1. Open the desired `.reabank` file in any plain-text editor (Notepad, VS Code,
    etc.) and copy its full contents.
@@ -19,7 +19,7 @@ How to Use a Bank in Reaticulate & REAPER-Notator
 3. Paste the copied bank block at the end of your `Reaticulate.reabank` and
    save the file.
 4. Click "Reload" in Reaticulate (and refresh/re-open the Bank Picker in
-   REAPER-Notator if it is currently open).
+   Rea-Notator if it is currently open).
 5. Assign the new bank to your instrument track.
 
 --------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
-desc:REAPER Notator - Sample Attack & Negative Delay Detector
+desc:Rea-Notator - Sample Attack & Negative Delay Detector
 // @description Sample-accurate (48kHz) onset and perceptual attack center detector for VSTi articulation delay calibration
-// @author REAPER Notator
+// @author Rea-Notator
 
 slider1:0<0,500,0.1>Sample Onset Latency (ms)
 slider2:0<0,500,0.1>Musical Attack Latency (ms)

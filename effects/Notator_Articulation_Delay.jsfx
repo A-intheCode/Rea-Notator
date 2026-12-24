@@ -1,6 +1,6 @@
-desc:REAPER Notator - Per-Articulation Negative Delay Compensator
-// @description Glitch-free per-articulation MIDI lookahead delay compensator driven by REAPER Notator JSON database (v2.0 Compact Queue)
-// @author REAPER Notator
+desc:Rea-Notator - Per-Articulation Negative Delay Compensator
+// @description Glitch-free per-articulation MIDI lookahead delay compensator driven by Rea-Notator JSON database (v2.0 Compact Queue)
+// @author Rea-Notator
 
 options:gmem=NotatorArtDelay
 

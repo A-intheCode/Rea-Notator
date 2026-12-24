@@ -1,6 +1,6 @@
-desc:REAPER Notator - Drum Map Key Scanner Probe
+desc:Rea-Notator - Drum Map Key Scanner Probe
 // @description Sample-accurate peak & residual-tail probe for automated MIDI drum key discovery (with optional silent monitor pass-through)
-// @author REAPER Notator
+// @author Rea-Notator
 
 slider1:0<0,2,0.0001>Measured Probe Peak (Linear)
 slider2:0<0,2,0.0001>Live Residual Peak (Linear)

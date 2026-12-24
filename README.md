@@ -1,22 +1,31 @@
-# REAPER Notator 5.01 (Exclusive Release)
+# Rea-Notator 5.03 (Exclusive Release)
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-red.svg)](LICENSE)
-[![Version: 5.01](https://img.shields.io/badge/Version-5.01-gold.svg)](#)
+[![Version: 5.03](https://img.shields.io/badge/Version-5.03-gold.svg)](#)
 [![REAPER](https://img.shields.io/badge/REAPER-v7.0+-orange.svg)](https://www.reaper.fm/)
 [![ReaImGui](https://img.shields.io/badge/ReaImGui-v0.10%2B%20Required-brightgreen.svg)](https://github.com/cfillion/reaimgui)
 [![Reaticulate](https://img.shields.io/badge/Reaticulate-Required-blueviolet.svg)](https://reaticulate.com/)
 
-> **REAPER Notator 5.01** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
+> **Rea-Notator 5.03** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
 
 > [!NOTE]
 > **Platform Compatibility — Master Acoustic Studio (`Notator Acoustic Master` VST3):**
-> - **REAPER Notator 5.01 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
+> - **Rea-Notator 5.03 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
 > - The built-in **Master Acoustic Studio (`Notator Acoustic Master` 64-bit VST3)** works **exclusively on Windows (x64) and macOS Universal2 (Intel & Apple Silicon)**. **Linux is not supported** (on Linux, the Mastering button in the Tools drawer is greyed out with the tooltip `"Linux not supported"`).
 
 ---
 
-## What's New in v5.01
+## What's New in v5.03
 
+- **Official Rebranding to Rea-Notator (v5.03):**
+  - Renamed from REAPER-Notator to **Rea-Notator** in coordination with Cockos to avoid any confusion about whether it is an independent extension or an official Cockos product — updated across the entire UI, Splash Screen, Settings Banner, JSFX headers, VST3 vendor (`Notator Acoustic Master`), PDF/MusicXML export metadata, Synthesizer V Studio Pro 2 Bridge scripts (`ReaNotator_Bridge_Panel.lua` / `ReaNotator_Sync_Action.lua`), and the illustrated PDF User Manual.
+  - Keeps the signature golden **RN** monogram logo and **100% backward compatibility** with all existing `.rpp` projects, settings, keyboard shortcuts, and custom toolbars (via the new `rea_notator.lua` primary script + temporary compatibility redirect in `reaper_native_notator.lua`).
+  - **Synthesizer V Studio Pro 2 users:** Click **Update SynthV v2 Bridge Scripts** in the Lyrics panel and run **Scripts → Rescan** inside Synthesizer V Studio Pro 2 (legacy bridge script files are cleaned up automatically).
+
+> [!TIP]
+> **Existing ReaPack Users — Local Folder Name (`Scripts/REAPER-Notator/` vs. `Scripts/Rea-Notator/`):**
+> - **Automatic Update Works Out of the Box:** ReaPack stores each repository's local folder name in its own `reapack.ini` and intentionally does **not** rename existing folders during `Synchronize packages` so none of your existing REAPER Actions, shortcuts, or toolbar buttons break. Your installation updates seamlessly to **Rea-Notator v5.03**.
+> - **Optional Clean Folder Rename:** If you also want your local Scripts folder to be cleanly named `Scripts/Rea-Notator/`, open **Extensions → ReaPack → Manage repositories...**, remove the old repository once, and re-import `https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/index.xml`. On first launch from `Scripts/Rea-Notator/`, Rea-Notator **automatically migrates** all your calibrated negative delays (`articulation_delays.json`), articulation overlaps (`articulation_overlaps.json`), custom instrument ranges (`instrument_ranges.json`), and saved `MelodicProfiles` with zero data loss!
 - **Signal-Green Update Badge & Race-Free Zero-Overhead Update Detection (v5.01):** Restored high-visibility Signal Green styling (Dark & Light UI contrast-safe) on the TopBar update button & Update Modal button, and hardened startup/manual update polling with complete `</index>` / `</html>` verification so the green update badge activates immediately (~0.35 s) with strictly 0% idle background overhead.
 - **Print Designer & Vector PDF 1.4 Publishing, Guitar TAB Engraving, GPU Audio Waveforms, Studio Track Bouncing, Piano Roll `Alt + Drag` Velocity & Smart Undo (v5.0 — Major Release):**
   - **Print Designer & Pure-Lua Vector PDF 1.4 Publishing (`Ctrl+P`):** Full 4-zone WYSIWYG orchestral score & part publisher with `.rn` editions, OS font embedding, 36 vector orchestral symbols, classical ornaments & Askenfelt string bowing, multi-measure rests, combined parts, batch PDF export, default-open **Annotations** panel, and **Guitar & Bass TAB / Fretboard Engraving** (auto-detection, 1-click `TAB` toggles & Staff-Handle Inspector).
@@ -46,18 +55,18 @@
   - **Dynamics-to-End, Hairpin Anchoring & Validator Courtesy Hints**: Single dynamics hold CC1/CC11 through item end & across subsequent items, hairpins anchor cleanly to the active running dynamic, consecutive same-direction hairpins (`< <`, `> >`) are supported, and repeated courtesy dynamics appear as amber hints instead of red errors.
 - **Optional Reaticulate Userbanks Included Under `data/userbanks/` (v4.0.2):** Includes 60 standalone, opt-in `.reabank` userbank templates under `data/userbanks/` for free personal use (not auto-linked—simply copy any desired bank into your own `Reaticulate.reabank`): **Spitfire Audio Abbey Road Orchestra Core** (Strings: 1st & 2nd Violins, Violas, Cellos, Basses; Woodwinds: Flutes, Oboes, Clarinets, Bassoons; Percussion: Low, High & Metal Percussions) and **Abbey Road One** (Brass: Thematic Horns, Thematic Trumpets), all mapped for **Middle C = C4** (standard MIDI note keyswitches starting at `C-1` / MIDI `0`).
 - **Stability Updates, Synthesizer V Studio Pro 2 Overwrite Protection & MIDI Playback Mute, TAB String/Fret Menu & Smooth Line AA Fix (v4.0.1):** Fixed Synthesizer V Studio Pro 2 lyric/note overwrite & accidental delete errors (strict protection + 3-choice confirmation modal + 1-click Import Notes & Lyrics from SynthV), added automatic track MIDI playback mute (`Notator_SynthV_MIDI_Mute.jsfx`) so SynthV tracks never double-trigger while score notes stay visible & lyric-bindable, added right-click `🎸 String / Fret Assignment` for TAB tracks, and fixed permanent global persistence for `Smooth Line Anti-Aliasing (AA)`. **Important:** After updating, click **Scripts → Rescan** inside Synthesizer V Studio Pro 2 to activate the updated v11 bridge scripts.
-- **Critical Fix — Negative Delay Scanning Save Error, Automatic Self-Healing & Bottom Bar Access (v4.0):** Calibrated articulation delays and manual overrides now save exclusively in REAPER-Notator's own `data/articulation_delays.json` (right next to `data/articulation_overlaps.json`, protected from ReaPack overwrites), backed by automatic Self-Healing (`🔧 Heal DB`) that repairs mismatched metadata, removes phantom articulations from other banks, blocks cross-instrument `.rpp` snapshot pollution, and recovers corrupt JSON files. Added **`⏱ Negative Delay Settings`** directly in the Bottom Bar between `🎼 MusicXML...` and `⚙ Settings & Shortcuts`, **`📂 Open Folder`**, and 1-click **`💾 Save to Active Articulation (JSON)`**.
+- **Critical Fix — Negative Delay Scanning Save Error, Automatic Self-Healing & Bottom Bar Access (v4.0):** Calibrated articulation delays and manual overrides now save exclusively in Rea-Notator's own `data/articulation_delays.json` (right next to `data/articulation_overlaps.json`, protected from ReaPack overwrites), backed by automatic Self-Healing (`🔧 Heal DB`) that repairs mismatched metadata, removes phantom articulations from other banks, blocks cross-instrument `.rpp` snapshot pollution, and recovers corrupt JSON files. Added **`⏱ Negative Delay Settings`** directly in the Bottom Bar between `🎼 MusicXML...` and `⚙ Settings & Shortcuts`, **`📂 Open Folder`**, and 1-click **`💾 Save to Active Articulation (JSON)`**.
 - **Interactive Percussion Drum Map, Inline Yellow Rename & `.txt` Manager (v3.3.9):** Percussion Clef staves now show MIDI note numbers beside Piano Keys (`C2`, `C3`, `D3`, ...) and custom drum names in a wider, drag-resizable sidebar (`136–380 px`, default `210 px`) with GM fallback suppression. Double-click any key row to highlight it yellow and rename inline (`Enter`/`Tab`/`Shift+Tab`), or open the parent-centered, multilingual (EN / DE / FR) **🥁 Drum Map Manager** to load, search, save, 1-click update, rename, and delete standard REAPER `MIDINoteNames/*.txt` maps.
 - **Score Validator & Strict Live Note Collision Prevention (v3.3.8):** Opt-in Score Validator (0% CPU overhead when OFF) with TopBar toggle, right-side jump-to-issue drawer, full red bar-overflow shading in both Score Canvas and Piano Roll, redundant/conflicting dynamics & implausible hairpin detection with 1-click auto-fixes, and real-time collision checking & prevention that strictly blocks colliding pitch/move/resize/drop edits across all voices/items while lighting up blocking noteheads, stems, and Piano Roll bars bright pulsing red.
 - **Dynamics Multi-Selection, Group Move & Lossless Copy/Paste + Core Stability Fixes:** `Ctrl`/`Shift+Click` or marquee-select dynamic marks (`f`, `ff`, `p`), hairpins (`<`, `>`), and dynamic texts (`cresc.`, `dim.`) together, move or nudge the whole group in sync, and copy/paste (`Ctrl+C`/`Ctrl+V`, including Filter Selection) with 100% hairpin preservation. Also resolves Tempo Map resets across restarts, Slur/Unslur stuck legato labels, crushed hairpin resizing, and ReaPack-proof Negative Delay persistence.
 - **Integration of UI Scaling Options for Laptops (`50%–200%`), Scalable Splash Screen & Parent-Centered Modals:** Razor-sharp global interface scaling in **Settings → General Settings** (dynamic ReaImGui v0.10+ DirectWrite/FreeType vector fonts, 5% slider with jitter-free release-commit, 1-click presets `50%/65%/75%/85%/100%/125%/150%/200%`, and live 15.6" laptop-fit readout so all Top & Bottom Bar buttons fit without horizontal scrolling while Score Canvas & Piano Roll zoom stay independent). Includes frame-1 Splash Screen scaling and guaranteed parent-window modal centering across multi-monitor setups.
 - **EdgeCase StaffPad MusicXML Import Fix & Unified Tie Consolidation:** Consolidates standard MusicXML `<tie>`/`<tied>` chains (cross-bar, syncopated & multi-bar) into single continuous MIDI notes—so Piano Roll, Velocity Lane & selection display unified sustained notes while Score Canvas auto-generates bar ties (with `<tied type="continue"/>`, cross-staff/`<backup>` resolution & tuplet-tie grid protection).
-- **Flicker-Free Startup Splash Screen & Incremental Pattern Scan:** Launches immediately (`< 20 ms`) with the crisp 1:1 Multi-DPI **REAPER NOTATOR** logo banner, real-time progress bar (`0%–100%`), and EN / DE / FR live status text while performing staged core decryption, Bravura font setup, and non-blocking incremental indexing of all 1,500 orchestral patterns—with zero artificial delay.
-- **High-DPI 1:1 Logo Branding & Native REAPER Toolbar Icons:** Crisp DPI-matched `ImGui_ImageSet` (`1x / 1.25x / 1.5x / 2x`) logo badge in the Top Bar, centered hero logo banner with version badge above all Settings sections, and native 3-state (`100% / 150% / 200%`) REAPER toolbar icon spritesheets (`toolbar_reaper_notator.png`).
+- **Flicker-Free Startup Splash Screen & Incremental Pattern Scan:** Launches immediately (`< 20 ms`) with the crisp 1:1 Multi-DPI **REA-NOTATOR** logo banner, real-time progress bar (`0%–100%`), and EN / DE / FR live status text while performing staged core decryption, Bravura font setup, and non-blocking incremental indexing of all 1,500 orchestral patterns—with zero artificial delay.
+- **High-DPI 1:1 Logo Branding & Native REAPER Toolbar Icons:** Crisp DPI-matched `ImGui_ImageSet` (`1x / 1.25x / 1.5x / 2x`) logo badge in the Top Bar, centered hero logo banner with version badge above all Settings sections, and native 3-state (`100% / 150% / 200%`) REAPER toolbar icon spritesheets (`toolbar_rea_notator.png`).
 - **Tempo Drawer Fractional-BPM Fix & `🔄 Sync to REAPER Tempo Map`:** Fixes Lua 5.4 float-to-integer crashes on fractional-BPM projects (with a global `I18nService` integer input guard) and adds 1-click syncing of Notator tempo markings back to REAPER's master tempo envelope.
 - **Articulation Played Duration Overlap (%) (`🔗 Articulation Overlap (%)` & Piano Roll `🔗%`):** Select any articulation used on the active track from a live dropdown, dial in a percentage (`0%–100%`) so each note's played tail reaches that exact percentage into the following note (**0% score or MusicXML change**, **0 same-pitch collisions**), and auto-save all percentages to `data/articulation_overlaps.json`.
 - **Piano Roll `⌒ Leg` & Persistent Score Tools Sections:** Added `⌒ Leg` (`Make Notes Legato`) right between `🎲 Hum` and `🔗%` in the Piano Roll toolbar, organized the 3 note filters into a dedicated `🔍 Filters` tab in Score Tools, and persisted open/collapsed states across all 7 Score Tools sections (with full EN / DE / FR localization).
-- **1-Click Update & Auto-Restart (`🔄 Update & Restart REAPER-Notator`):** Automatically runs ReaPack `Synchronize packages` (`_REAPACK_SYNC`), saves & closes REAPER-Notator cleanly, and relaunches into the newly installed version once finished—paired with a dedicated `📦 ReaPack Browser` button and a compact latest-version-only changelog box.
+- **1-Click Update & Auto-Restart (`🔄 Update & Restart Rea-Notator`):** Automatically runs ReaPack `Synchronize packages` (`_REAPACK_SYNC`), saves & closes Rea-Notator cleanly, and relaunches into the newly installed version once finished—paired with a dedicated `📦 ReaPack Browser` button and a compact latest-version-only changelog box.
 - **Dual-Reality Played Durations & Humanizer (`🎲 Hum`):** `Shift+Drag` left/right note edges for early-attack Pre-Roll and Legato Tail Ghost-Halos with **0% impact** on engraved notation or MusicXML exports.
 - **Fast Grid Editing (`✏`, `✂` & Heal/Glue Brush):** **Draw-Hold-Drag** auto-lengthens notes on the grid, **Grid Razor (`✂`)** slices notes/chords along grid or tuplet lines, and **Heal / Glue Brush** unites adjacent same-pitch notes while keeping 100% of the first note's properties.
 - **Scale Check (`Out-of-Scale Red`) & Live Harmony Pill:** Real-time validation across Percussion Clef immunity, the active Chord Track, and Key Signatures—synchronized between Score Canvas and Piano Roll.
@@ -75,16 +84,16 @@
    - **Reaticulate** (**required** — install via ReaPack or import repository `https://reaticulate.com/index.xml`)
 3. In REAPER, go to `Extensions` → `ReaPack` → `Import a repository...` and enter:
    ```text
-   https://raw.githubusercontent.com/A-intheCode/ReaperNotator/main/index.xml
+   https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/index.xml
    ```
-4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `REAPER Notator 5.01`, right-click → **Install**, and click **Apply**.
-5. Run `Script: reaper_native_notator.lua` from the REAPER Actions list (`?`).
+4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `Rea-Notator 5.03`, right-click → **Install**, and click **Apply**.
+5. Run `Script: rea_notator.lua` from the REAPER Actions list (`?`).
 
 ---
 
 ## Documentation
 
-- 📖 **[Official User Manual & Function Reference (v5.01 PDF)](docs/reaper_notator_user_manual.pdf)**
+- 📖 **[Official User Manual & Function Reference (v5.03 PDF)](docs/rea_notator_user_manual.pdf)**
 
 ---
 
@@ -92,11 +101,11 @@
 
 **Copyright © 2026 A-intheCode. All Rights Reserved.**
 
-This repository distributes the compiled/encrypted binary release of **REAPER Notator 5.01**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
+This repository distributes the compiled/encrypted binary release of **Rea-Notator 5.03**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
 
 > [!CAUTION]
 > **Strict Legal Notice (EN):**  
-> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **REAPER Notator 5.01** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
+> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **Rea-Notator 5.03** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
 >
 > **Strikter Rechtlicher Hinweis (DE):**  
-> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **REAPER Notator 5.01** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
+> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **Rea-Notator 5.03** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
