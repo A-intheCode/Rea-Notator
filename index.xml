@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="Rea-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.05: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.06: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[Rea-Notator 5.05 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[Rea-Notator 5.06 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/Rea-Notator</link>
       </metadata>
-      <version name="5.05" author="A-intheCode" time="2026-12-25T21:30:22Z">
+      <version name="5.06" author="A-intheCode" time="2026-12-26T16:16:14Z">
         <changelog><![CDATA[
-+ v5.05:
-  - Missing Icon Hotfix for Mac OS
++ v5.06:
+  - Added new "Write Chords" input mode
         ]]></changelog>
         <source main="main" file="rea_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/rea_notator.lua</source>
         <source main="main" file="reaper_native_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/reaper_native_notator.lua</source>

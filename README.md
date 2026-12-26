@@ -1,21 +1,26 @@
-# Rea-Notator 5.05 (Exclusive Release)
+# Rea-Notator 5.06 (Exclusive Release)
 
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-red.svg)](LICENSE)
-[![Version: 5.05](https://img.shields.io/badge/Version-5.05-gold.svg)](#)
+[![Version: 5.06](https://img.shields.io/badge/Version-5.06-gold.svg)](#)
 [![REAPER](https://img.shields.io/badge/REAPER-v7.0+-orange.svg)](https://www.reaper.fm/)
 [![ReaImGui](https://img.shields.io/badge/ReaImGui-v0.10%2B%20Required-brightgreen.svg)](https://github.com/cfillion/reaimgui)
 [![Reaticulate](https://img.shields.io/badge/Reaticulate-Required-blueviolet.svg)](https://reaticulate.com/)
 
-> **Rea-Notator 5.05** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
+> **Rea-Notator 5.06** is a native, professional music notation, score editing, and engraving suite built directly for Cockos REAPER using ReaImGui and standard SMuFL vector glyphs.
 
 > [!NOTE]
 > **Platform Compatibility — Master Acoustic Studio (`Notator Acoustic Master` VST3):**
-> - **Rea-Notator 5.05 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
+> - **Rea-Notator 5.06 (Score Editing, Engraving, Playback & Recording)** runs natively across **Windows, macOS, and Linux** (`REAPER v7.0+`, `ReaImGui v0.10+`, `Reaticulate`).
 > - The built-in **Master Acoustic Studio (`Notator Acoustic Master` 64-bit VST3)** works **exclusively on Windows (x64) and macOS Universal2 (Intel & Apple Silicon)**. **Linux is not supported** (on Linux, the Mastering button in the Tools drawer is greyed out with the tooltip `"Linux not supported"`).
 
 ---
 
-## What's New in v5.05
+## What's New in v5.06
+
+- **New "Write Chords" Input Mode (v5.06):**
+  - Added a dedicated **`🔤 Write Chords`** input mode in the Left Sidebar (directly below **Circle of Fifths**) for typing chord symbols directly on any staff — even on empty tracks without existing MIDI clips — to generate clef- and Grand-Staff-aware MIDI chords snapped to the active Grid with live Audio Preview and 1-step Undo.
+  - Supports triads, 7ths, extensions, alterations (`Amaj7`, `F#m7b5`, `Dm9`, `G7sus4`, `C6/9`), slash chords (`Amaj7/E`), German `H`, Unicode `♯`/`♭`/`Δ`/`ø`/`°`, and space-separated progressions (`Amaj7 F#m7 Bm7 E7`) with `Enter` / `Tab` / `Shift+Tab` / `Esc` workflow.
+  - Renamed the top chord-transposition lane to **`🎵 Transpose Chords`** and matched toolbar vector icon brightness & stroke weights to the UI font palette.
 
 - **Missing Icon Hotfix for Mac OS (v5.05)**
 
@@ -30,7 +35,7 @@
 
 > [!TIP]
 > **Existing ReaPack Users — Local Folder Name (`Scripts/REAPER-Notator/` vs. `Scripts/Rea-Notator/`):**
-> - **Automatic Update Works Out of the Box:** ReaPack stores each repository's local folder name in its own `reapack.ini` and intentionally does **not** rename existing folders during `Synchronize packages` so none of your existing REAPER Actions, shortcuts, or toolbar buttons break. Your installation updates seamlessly to **Rea-Notator v5.05**.
+> - **Automatic Update Works Out of the Box:** ReaPack stores each repository's local folder name in its own `reapack.ini` and intentionally does **not** rename existing folders during `Synchronize packages` so none of your existing REAPER Actions, shortcuts, or toolbar buttons break. Your installation updates seamlessly to **Rea-Notator v5.06**.
 > - **Optional Clean Folder Rename:** If you also want your local Scripts folder to be cleanly named `Scripts/Rea-Notator/`, open **Extensions → ReaPack → Manage repositories...**, remove the old repository once, and re-import `https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/index.xml`. On first launch from `Scripts/Rea-Notator/`, Rea-Notator **automatically migrates** all your calibrated negative delays (`articulation_delays.json`), articulation overlaps (`articulation_overlaps.json`), custom instrument ranges (`instrument_ranges.json`), and saved `MelodicProfiles` with zero data loss!
 - **Signal-Green Update Badge & Race-Free Zero-Overhead Update Detection (v5.01):** Restored high-visibility Signal Green styling (Dark & Light UI contrast-safe) on the TopBar update button & Update Modal button, and hardened startup/manual update polling with complete `</index>` / `</html>` verification so the green update badge activates immediately (~0.35 s) with strictly 0% idle background overhead.
 - **Print Designer & Vector PDF 1.4 Publishing, Guitar TAB Engraving, GPU Audio Waveforms, Studio Track Bouncing, Piano Roll `Alt + Drag` Velocity & Smart Undo (v5.0 — Major Release):**
@@ -92,14 +97,14 @@
    ```text
    https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/index.xml
    ```
-4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `Rea-Notator 5.05`, right-click → **Install**, and click **Apply**.
+4. Open `Extensions` → `ReaPack` → `Browse packages...`, search for `Rea-Notator 5.06`, right-click → **Install**, and click **Apply**.
 5. Run `Script: rea_notator.lua` from the REAPER Actions list (`?`).
 
 ---
 
 ## Documentation
 
-- 📖 **[Official User Manual & Function Reference (v5.05 PDF)](docs/rea_notator_user_manual.pdf)**
+- 📖 **[Official User Manual & Function Reference (v5.06 PDF)](docs/rea_notator_user_manual.pdf)**
 
 ---
 
@@ -107,11 +112,11 @@
 
 **Copyright © 2026 A-intheCode. All Rights Reserved.**
 
-This repository distributes the compiled/encrypted binary release of **Rea-Notator 5.05**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
+This repository distributes the compiled/encrypted binary release of **Rea-Notator 5.06**. This software is **proprietary and closed-source** (not open-source). See the [LICENSE](LICENSE) file for the full binding End-User License Agreement.
 
 > [!CAUTION]
 > **Strict Legal Notice (EN):**  
-> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **Rea-Notator 5.05** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
+> Any copying, reproduction, modification, reverse-engineering, decompilation, decryption, unpacking, distribution, redistribution, sublicensing, or commercial sale of **Rea-Notator 5.06** (in whole or in part) is **strictly prohibited** without an express prior written license agreement signed by the author (**A-intheCode**). Nothing in this notice restricts the standard platform rights granted under GitHub Terms of Service Section D.5 (viewing and cloning/forking within GitHub for personal inspection), which convey zero right to modify, decrypt, redistribute, or reuse the software outside this Agreement.
 >
 > **Strikter Rechtlicher Hinweis (DE):**  
-> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **Rea-Notator 5.05** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
+> Sämtliches Kopieren, Vervielfältigen, Modifizieren, Reverse-Engineering, Dekompilieren, Entschlüsseln, Entpacken, Weiterverbreiten, Unterlizenzieren oder Verkaufen von **Rea-Notator 5.06** (ganz oder teilweise) ist ohne ausdrückliche vorherige schriftliche Lizenzvereinbarung mit dem Autor (**A-intheCode**) **strikt untersagt**. Alle Rechte vorbehalten.
