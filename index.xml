@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="Rea-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.07: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.08: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[Rea-Notator 5.07 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[Rea-Notator 5.08 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/Rea-Notator</link>
       </metadata>
-      <version name="5.07" author="A-intheCode" time="2026-12-26T20:21:33Z">
+      <version name="5.08" author="A-intheCode" time="2026-12-28T17:08:42Z">
         <changelog><![CDATA[
-+ v5.07:
-  - Fixed Tier-2 Trill & Ornament note truncation in REAPER (zero-overlap Dual-Reality MIDI & legacy auto-heal)
++ v5.08:
+  - Hotfix: Trills now follow MIDI item/note moves and can be dragged & resized in the score; fixed item-move, drag & copy/paste sync for all ornaments
         ]]></changelog>
         <source main="main" file="rea_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/rea_notator.lua</source>
         <source main="main" file="reaper_native_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/reaper_native_notator.lua</source>

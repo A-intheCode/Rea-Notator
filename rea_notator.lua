@@ -1,11 +1,11 @@
--- @description Rea-Notator 5.07: Native Musical Notation & Engraving Suite
+-- @description Rea-Notator 5.08: Native Musical Notation & Engraving Suite
 -- @author A-intheCode
--- @version 5.07
+-- @version 5.08
 -- @changelog
---   + v5.07:
---     - Fixed Tier-2 Trill & Ornament note truncation in REAPER (zero-overlap Dual-Reality MIDI & legacy auto-heal)
+--   + v5.08:
+--     - Hotfix: Trills now follow MIDI item/note moves and can be dragged & resized in the score; fixed item-move, drag & copy/paste sync for all ornaments
 -- @about
---   # Rea-Notator 5.07 (Exclusive Edition)
+--   # Rea-Notator 5.08 (Exclusive Edition)
 --   Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER.
 --   Requires REAPER v7.0+ (Lua 5.4), ReaImGui v0.10+ (Dear ImGui for REAPER by cfillion) and Reaticulate.
 --   Note: Master Acoustic Studio VST3 ('Notator Acoustic Master') is supported on Windows (x64) and macOS (Universal2) only — Linux not supported.
@@ -53,9 +53,9 @@
 
 local _ver_chk = rawget(_G, "__NOTATOR_FORCE_LUA_VERSION") or _VERSION
 if _ver_chk ~= "Lua 5.4" then
-    local _m = "Rea-Notator 5.07 requires REAPER v7.0 or newer (Lua 5.4).\nDetected Lua runtime: " .. tostring(_ver_chk)
+    local _m = "Rea-Notator 5.08 requires REAPER v7.0 or newer (Lua 5.4).\nDetected Lua runtime: " .. tostring(_ver_chk)
     if reaper and reaper.MB and not rawget(_G, "__NOTATOR_HEADLESS_PRELOAD_ONLY") then
-        reaper.MB(_m, "Rea-Notator 5.07 - Unsupported REAPER Version", 0)
+        reaper.MB(_m, "Rea-Notator 5.08 - Unsupported REAPER Version", 0)
         return
     end
     error(_m, 0)
@@ -79,7 +79,7 @@ end
 
 local function _abort(_msg)
     if reaper and reaper.MB and not rawget(_G, "__NOTATOR_HEADLESS_PRELOAD_ONLY") then
-        reaper.MB(_msg, "Rea-Notator 5.07 - Integrity Error", 0)
+        reaper.MB(_msg, "Rea-Notator 5.08 - Integrity Error", 0)
         return nil
     end
     error(_msg, 0)
@@ -88,21 +88,21 @@ end
 local _fp = rawget(_G, "__NOTATOR_BOOT_OVERRIDE_BIN") or (_0x2b .. "notator_3_core.bin")
 local _fh = io.open(_fp, "rb")
 if not _fh then
-    return _abort("Rea-Notator 5.07 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.")
+    return _abort("Rea-Notator 5.08 Core Binary ('notator_3_core.bin') is missing!\nPlease synchronize or reinstall via ReaPack.")
 end
 local _raw = _fh:read("*a")
 _fh:close()
 if not _raw or #_raw < 80 or _raw:sub(1, 4) ~= "RN30" then
-    return _abort("Corrupted or invalid Rea-Notator 5.07 core binary.")
+    return _abort("Corrupted or invalid Rea-Notator 5.08 core binary.")
 end
 
 local _u, _p, _sb_fn = string.unpack, string.pack, string.byte
 local _, _cv, _cf, _sa, _sb, _s2o, _s2e, _m2a, _m2b, _vo, _vma, _vmb = _u("<c4I4I4I8I8I4I4I8I8I4I8I8", _raw, 1)
 if _cv ~= 400 or _s2e < 8 or (_s2e & 7) ~= 0 or _s2o > _s2e or (72 + _s2e) >= #_raw or ((#_raw - 72 - _s2e) & 7) ~= 0 then
-    return _abort("Corrupted or incompatible Rea-Notator 5.07 core binary (v" .. tostring(_cv) .. ").")
+    return _abort("Corrupted or incompatible Rea-Notator 5.08 core binary (v" .. tostring(_cv) .. ").")
 end
 
-local _k1, _k2 = (function(_h) local _z=(_h~_h); return ((function()local _w1t={250,53,171,35,30,65,33,103,32,73,17,63,211,159,157,24,230,66,77,27,43,69,164,176,46,153,77,127,132,86,81,60};local _w1b={};for _i=1,32 do _w1b[_i]=string.char(_w1t[_i]~((99+(_i-1)*41)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w1b));return ((((_a<<27)|(_a>>37))~_b)+_c)~((_d<<13)|(_d>>51))end)())~_z, ((function()local _w2t={255,189,127,15,2,49,47,217,214,126,142,191,188,59,165,127,233,185,25,41,225,88,15,161,145,44,86,23,251,212,241,185};local _w2b={};for _i=1,32 do _w2b[_i]=string.char(_w2t[_i]~((164+(_i-1)*63)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w2b));return ((((_a<<38)|(_a>>26))~_b)+_c)~((_d<<8)|(_d>>56))end)())~_z end)(_sa ~ _sb)
+local _k1, _k2 = (function(_h) local _z=(_h~_h); return ((function()local _w1t={6,132,85,129,50,124,246,45,25,17,111,69,207,130,89,84,27,227,208,201,147,9,22,7,49,176,126,24,226,134,12,87};local _w1b={};for _i=1,32 do _w1b[_i]=string.char(_w1t[_i]~((182+(_i-1)*203)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w1b));return ((((_a<<30)|(_a>>34))~_b)+_c)~((_d<<53)|(_d>>11))end)())~_z, ((function()local _w2t={111,45,198,2,211,65,14,54,219,44,222,240,119,252,103,161,181,16,50,143,223,207,64,121,5,101,22,181,121,212,202,25};local _w2b={};for _i=1,32 do _w2b[_i]=string.char(_w2t[_i]~((214+(_i-1)*177)&255)) end;local _a,_b,_c,_d=string.unpack("<I8I8I8I8",table.concat(_w2b));return ((((_a<<19)|(_a>>45))~_b)+_c)~((_d<<25)|(_d>>39))end)())~_z end)(_sa ~ _sb)
 local _mb = _raw:sub(1, 36) .. _raw:sub(73, 72 + _s2e)
 local _v0, _v1, _v2, _v3 = _k1 ~ 0x736F6D6570736575, _k2 ~ 0x646F72616E646F6D, _k1 ~ 0x6C7967656E657261, _k2 ~ 0x7465646279746573
 local _ml, _mp = #_mb, 1
@@ -155,7 +155,7 @@ end
 local _cmb = _v0 ~ _v1 ~ _v2 ~ _v3
 _mb = nil
 if _cma ~= _m2a or _cmb ~= _m2b then
-    return _abort("Integrity verification failed for Rea-Notator 5.07 core binary.\nPlease synchronize or reinstall via ReaPack.")
+    return _abort("Integrity verification failed for Rea-Notator 5.08 core binary.\nPlease synchronize or reinstall via ReaPack.")
 end
 
 local _s1, _s2 = _k1 ~ _sa ~ 0x6A09E667F3BCC908, _k2 ~ _sb ~ 0xBB67AE8584CAA73B
