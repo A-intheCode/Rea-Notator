@@ -1,6 +1,6 @@
--- @description Rea-Notator 5.09 (Compatibility Redirect -> rea_notator.lua)
+-- @description Rea-Notator 5.10 (Compatibility Redirect -> rea_notator.lua)
 -- @author A-intheCode
--- @version 5.09
+-- @version 5.10
 -- @noindex
 -- Deprecated compatibility redirect to `rea_notator.lua`.
 -- Kept temporarily so existing ReaPack installations, custom toolbar buttons,

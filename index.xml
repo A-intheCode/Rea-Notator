@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <index version="1" name="Rea-Notator" commit="main">
   <category name="Notation">
-    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.09: Native Musical Notation &amp; Engraving Suite">
+    <reapack name="reaper_native_notator.lua" type="script" desc="Rea-Notator 5.10: Native Musical Notation &amp; Engraving Suite">
       <metadata>
-        <description><![CDATA[Rea-Notator 5.09 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
+        <description><![CDATA[Rea-Notator 5.10 (Exclusive Edition) — Proprietary native musical notation, score editing, and engraving environment for Cockos REAPER. Requires ReaImGui v0.10+ and Reaticulate. Includes Master Acoustic Studio VST3 ('Notator Acoustic Master', supported on Windows x64 and macOS Universal2 only — Linux not supported). Copyright (C) 2026 A-intheCode. All Rights Reserved.]]></description>
         <link rel="website">https://github.com/A-intheCode/Rea-Notator</link>
       </metadata>
-      <version name="5.09" author="A-intheCode" time="2026-12-29T15:41:48Z">
+      <version name="5.10" author="A-intheCode" time="2027-01-02T00:49:32Z">
         <changelog><![CDATA[
-+ v5.09:
-  - Fixed "Fix Playback (Selective & Global)" and "Fix of Last Resort" (Selected Item / Whole Track / Entire Project) for all Ornaments & Trills
++ v5.10:
+  - New "Harmonic Adapt (Fit Notes to Target Harmony)" tool (Tools Drawer): adapts selected notes (1 or multiple tracks) inside Bar X-Y to chosen target instruments' real tonal harmony with Viterbi contour preservation, passage-context pedal detection, Minor <-> Major color bias slider, 6 musical modes, visual MIDI roll diff preview, Spacebar audition, 1-click Revert & full EN/DE/FR localization
+  - Keyboard Navigation & Audition: move empty Edit Cursor on grid with plain Arrow keys (Select/Draw/Step), Alt+Arrows Audio Preview with key-repeat & dual Canvas/Piano Roll centering, and Ctrl+Alt+Up/Down active staff & Piano Roll layer switching
+  - Piano Roll Stencil Quick-Switch (F + Left-Click, customizable) with Step-Input hover protection & Centered Piano Roll -> Score Auto-Scroll (Smooth & Page views)
+  - Natural Audio Preview decay tails, unified Red Score Validator highlights & stuck yellow Hairpin selection fix
         ]]></changelog>
         <source main="main" file="rea_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/rea_notator.lua</source>
         <source main="main" file="reaper_native_notator.lua">https://raw.githubusercontent.com/A-intheCode/Rea-Notator/main/reaper_native_notator.lua</source>
